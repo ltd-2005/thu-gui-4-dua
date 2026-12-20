@@ -25,9 +25,9 @@ body{-webkit-font-smoothing:antialiased}
 <div class="film" style="position:absolute;left:0;right:0;bottom:0;"></div>
 <div id="orn" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;"></div>
 <header style="position:relative;z-index:2;padding:150px 0 40px;"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;">Gửi bốn đứa em</h1></header>
-<main style="position:relative;z-index:2;margin:0 auto;width:min(calc(100% - 8px),calc(66.667% + 286.67px));box-sizing:border-box;background:#fffdf7;border-radius:10px;padding:48px clamp(26px,4vw,60px) 52px;box-shadow:0 18px 44px rgba(20,8,60,.5);">
+<main style="position:relative;z-index:2;margin:0 auto;width:min(calc(100% - 8px),calc(66.667% + 286.67px));box-sizing:border-box;background:#fffdf7;border-radius:10px;padding:48px clamp(30px,4vw,60px) 52px;box-shadow:0 18px 44px rgba(20,8,60,.5);">
 <div style="position:absolute;top:-12px;left:50%;margin-left:-46px;width:92px;height:22px;background:rgba(126,232,199,.85);box-shadow:0 1px 3px rgba(0,0,0,.15);"></div>
-<div style="font-size:clamp(18px,4.8vw,28px);line-height:2.15em;color:#14101c;font-weight:360;background:linear-gradient(transparent calc(100% - 1px),#ddd0f3 calc(100% - 1px)) 0 -.1em / 100% 2.15em repeat-y;display:flex;flex-direction:column;gap:2.15em;">
+<div style="font-size:clamp(19px,5.1vw,30px);line-height:2.15em;color:#14101c;font-weight:378;background:linear-gradient(transparent calc(100% - 1px),#ddd0f3 calc(100% - 1px)) 0 -.1em / 100% 2.15em repeat-y;display:flex;flex-direction:column;gap:2.15em;">
 <p style="margin:0;">Chào các em,</p>
 <p style="margin:0;">Anh đã dự định sẽ viết gì đó cho mấy đứa từ rất lâu rồi. Những lần trước anh đã viết cho G20, cho G21, cho cả ban, bao gồm các em, nhưng lần này anh sẽ viết riêng cho bốn đứa em của anh thôi nhé. Có nhiều điều anh muốn nói với các em, nhưng chưa bao giờ anh thật sự nói, nên chắc là thư này sẽ hơi dài một chút, và các phần cũng không được mạch lạc với nhau lắm. Mấy đứa chịu khó đọc nhé.</p>
 <div aria-hidden="true" style="height:2.15em;display:flex;align-items:center;justify-content:center;"><div style="display:flex;align-items:center;gap:8px;background:#fffdf7;padding:0 10px;"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-12-12C7.1 10.6 11.3 6.4 12 0z" fill="#ff9ccf"></path></svg><span style="display:flex;gap:3px;background:#1b1130;padding:4px;border-radius:3px;"><i style="width:12px;height:12px;background:#ffd45e;border-radius:1px;"></i><i style="width:12px;height:12px;background:#ff9ccf;border-radius:1px;"></i><i style="width:12px;height:12px;background:#7ee8c7;border-radius:1px;"></i><i style="width:12px;height:12px;background:#c9b6ff;border-radius:1px;"></i><i style="width:12px;height:12px;background:#ffd45e;border-radius:1px;"></i></span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-12-12C7.1 10.6 11.3 6.4 12 0z" fill="#7ee8c7"></path></svg></div></div>
@@ -72,35 +72,40 @@ const STAR="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-1
 function makeItems(){
   let s=7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
   const cols=['#ffd45e','#ff9ccf','#7ee8c7','#ffffff','#ffb36b','#c9b6ff'];
-  const back=['star','dot','camera','spark','star','film','dot'];
-  const edgeT=['camera','star','film','star','spark','camera','spark'];
+  const back=['star','dot','camera','spark','lens','paper','star','laptop','dot','film','pencil','spark','check','star','dot'];
+  const edgeT=['camera','star','laptop','pencil','film','lens','paper','check','spark'];
+  const R={camera:[69,99],film:[66,93],lens:[57,87],paper:[54,81],laptop:[66,96],pencil:[57,87],check:[54,81]};
+  const ER={camera:[54,69],film:[54,66],lens:[42,57],paper:[42,57],laptop:[51,66],pencil:[45,60],check:[42,57]};
+  const RATIO={camera:52/64,film:46/72,laptop:52/72,paper:64/56,check:64/56};
   const N=84,E=20,out=[];
   const outline='filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 5px rgba(20,10,50,.35));';
   for(let i=0;i<N+E;i++){
-    const edge=i>=N,k=edge?i-N:i,type=(edge?edgeT:back)[k%7];
-    let size=type==='camera'?(edge?36+r()*10:46+r()*20):type==='film'?(edge?36+r()*8:44+r()*18):type==='dot'?4+r()*5:12+r()*18;
+    const edge=i>=N,k=edge?i-N:i,type=(edge?edgeT:back)[k%(edge?9:15)];
+    const big=!(type==='star'||type==='spark'||type==='dot');
+    let size;
+    if(big){const g=(edge?ER:R)[type];size=g[0]+r()*(g[1]-g[0]);}
+    else size=type==='dot'?4+r()*5:18+r()*27;
     size=Math.round(size);
     const color=cols[Math.floor(r()*cols.length)];
     const top=(edge?12+(k+.5)/E*80+(r()-.5)*2:(k+.5)/N*100+(r()-.5)*1.4).toFixed(2);
     let left;
-    if(edge){left=k%2===0?'calc(50% - min(50% - 4px, 33.333% + 143.33px) - '+Math.round(size*.55)+'px)':'calc(50% + min(50% - 4px, 33.333% + 143.33px) - '+Math.round(size*.45)+'px)';}
+    if(edge){left=k%2===0?'calc(50% - min(50% - 4px, 33.333% + 143.33px) - '+Math.round(size*.65)+'px)':'calc(50% + min(50% - 4px, 33.333% + 143.33px) - '+Math.round(size*.35)+'px)';}
     else{const x=r()<.75?(i%2?1+r()*22:77+r()*22):r()*96;left=x.toFixed(1)+'%';}
-    const h=type==='camera'?Math.round(size*52/64):type==='film'?Math.round(size*46/72):size;
-    const big=type==='camera'||type==='film';
+    const h=Math.round(size*(RATIO[type]||1));
     const name=big?(r()<.5?'fl':'wg'):'tw';
     const dur=(big?4+r()*4:2.5+r()*3).toFixed(1),delay=(r()*3).toFixed(1),rot=Math.round((r()-.5)*40);
     const anim='width:'+size+'px;height:'+h+'px;rotate:'+rot+'deg;animation:'+name+' '+dur+'s ease-in-out '+delay+'s infinite;'+(big?outline:'');
     out.push({pos:'left:'+left+';top:'+top+'%;z-index:'+(edge?3:1)+';pointer-events:none;',anim:anim,color:color,
       dotStyle:'width:'+size+'px;height:'+size+'px;border-radius:50%;background:'+color+';box-shadow:0 0 '+size*2+'px '+color+';animation:tw '+dur+'s ease-in-out '+delay+'s infinite;',
-      isStar:type==='star',isSpark:type==='spark',isDot:type==='dot',isCamera:type==='camera',isFilm:type==='film',type:type});
+      isStar:type==='star',isSpark:type==='spark',isDot:type==='dot',isCamera:type==='camera',isFilm:type==='film',
+      isLens:type==='lens',isPaper:type==='paper',isLaptop:type==='laptop',isPencil:type==='pencil',isCheck:type==='check',type:type});
   }
   return out;
 }
-const CAMSVG=(c,s)=>`<svg viewBox="0 0 64 52" aria-hidden="true" style="display:block;${s}"><rect x="22" y="2" width="20" height="10" rx="3" fill="#1b1130"></rect><rect x="3" y="9" width="58" height="40" rx="8" fill="${c}" stroke="#1b1130" stroke-width="3"></rect><circle cx="32" cy="29" r="13" fill="#1b1130"></circle><circle cx="32" cy="29" r="8.5" fill="#c9b6ff"></circle><circle cx="29" cy="26" r="2.6" fill="#fff"></circle><rect x="9" y="15" width="9" height="5" rx="2" fill="#fff" stroke="#1b1130" stroke-width="1.5"></rect><circle cx="53" cy="17" r="2.2" fill="#1b1130"></circle></svg>`;
-const FILMSVG=(c,s)=>`<svg viewBox="0 0 72 46" aria-hidden="true" style="display:block;${s}"><rect width="72" height="46" rx="5" fill="#1b1130"></rect><g fill="#efe4ff"><rect x="5" y="4" width="7" height="5" rx="1.5"></rect><rect x="5" y="37" width="7" height="5" rx="1.5"></rect><rect x="19" y="4" width="7" height="5" rx="1.5"></rect><rect x="19" y="37" width="7" height="5" rx="1.5"></rect><rect x="33" y="4" width="7" height="5" rx="1.5"></rect><rect x="33" y="37" width="7" height="5" rx="1.5"></rect><rect x="47" y="4" width="7" height="5" rx="1.5"></rect><rect x="47" y="37" width="7" height="5" rx="1.5"></rect><rect x="61" y="4" width="7" height="5" rx="1.5"></rect><rect x="61" y="37" width="7" height="5" rx="1.5"></rect></g><rect x="6" y="13" width="28" height="20" rx="2" fill="${c}"></rect><rect x="38" y="13" width="28" height="20" rx="2" fill="#ffffff" fill-opacity=".25"></rect></svg>`;
+const T={camera:(c,s)=>`<svg viewBox="0 0 64 52" aria-hidden="true" style="display:block;${s}"><rect x="22" y="2" width="20" height="10" rx="3" fill="#1b1130"></rect><rect x="3" y="9" width="58" height="40" rx="8" fill="${c}" stroke="#1b1130" stroke-width="3"></rect><circle cx="32" cy="29" r="13" fill="#1b1130"></circle><circle cx="32" cy="29" r="8.5" fill="#c9b6ff"></circle><circle cx="29" cy="26" r="2.6" fill="#fff"></circle><rect x="9" y="15" width="9" height="5" rx="2" fill="#fff" stroke="#1b1130" stroke-width="1.5"></rect><circle cx="53" cy="17" r="2.2" fill="#1b1130"></circle></svg>`,film:(c,s)=>`<svg viewBox="0 0 72 46" aria-hidden="true" style="display:block;${s}"><rect width="72" height="46" rx="5" fill="#1b1130"></rect><g fill="#efe4ff"><rect x="5" y="4" width="7" height="5" rx="1.5"></rect><rect x="5" y="37" width="7" height="5" rx="1.5"></rect><rect x="19" y="4" width="7" height="5" rx="1.5"></rect><rect x="19" y="37" width="7" height="5" rx="1.5"></rect><rect x="33" y="4" width="7" height="5" rx="1.5"></rect><rect x="33" y="37" width="7" height="5" rx="1.5"></rect><rect x="47" y="4" width="7" height="5" rx="1.5"></rect><rect x="47" y="37" width="7" height="5" rx="1.5"></rect><rect x="61" y="4" width="7" height="5" rx="1.5"></rect><rect x="61" y="37" width="7" height="5" rx="1.5"></rect></g><rect x="6" y="13" width="28" height="20" rx="2" fill="${c}"></rect><rect x="38" y="13" width="28" height="20" rx="2" fill="#ffffff" fill-opacity=".25"></rect></svg>`,lens:(c,s)=>`<svg viewBox="0 0 64 64" aria-hidden="true" style="display:block;${s}"><circle cx="32" cy="32" r="30" fill="#1b1130"></circle><circle cx="32" cy="32" r="23" fill="none" stroke="${c}" stroke-width="3"></circle><circle cx="32" cy="32" r="16" fill="#4a2fa0"></circle><circle cx="32" cy="32" r="9" fill="#c9b6ff"></circle><circle cx="26" cy="26" r="4" fill="#fff"></circle><circle cx="38" cy="39" r="2" fill="#fff" fill-opacity=".7"></circle></svg>`,paper:(c,s)=>`<svg viewBox="0 0 56 64" aria-hidden="true" style="display:block;${s}"><path d="M5 3h32l14 14v44H5z" fill="#fffdf7" stroke="#1b1130" stroke-width="3" stroke-linejoin="round"></path><path d="M37 3v14h14" fill="${c}" stroke="#1b1130" stroke-width="3" stroke-linejoin="round"></path><path d="M13 30h30M13 40h30M13 50h18" stroke="${c}" stroke-width="3.5" stroke-linecap="round"></path></svg>`,laptop:(c,s)=>`<svg viewBox="0 0 72 52" aria-hidden="true" style="display:block;${s}"><rect x="10" y="3" width="52" height="34" rx="4" fill="#1b1130"></rect><rect x="15" y="8" width="42" height="24" rx="2" fill="${c}"></rect><path d="M22 16h18M22 22h26" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path><path d="M3 41h66l-5 7H8z" fill="#c9b6ff" stroke="#1b1130" stroke-width="2.5" stroke-linejoin="round"></path></svg>`,pencil:(c,s)=>`<svg viewBox="0 0 64 64" aria-hidden="true" style="display:block;${s}"><g transform="rotate(-35 32 32)" stroke="#1b1130" stroke-width="2.5" stroke-linejoin="round"><rect x="2" y="24" width="8" height="16" rx="2" fill="#ff9ccf"></rect><rect x="10" y="24" width="5" height="16" fill="#c9b6ff"></rect><rect x="15" y="24" width="33" height="16" fill="${c}"></rect><path d="M48 24l14 8-14 8z" fill="#ffe2b8"></path><path d="M57 29.5l5 2.5-5 2.5z" fill="#1b1130"></path></g></svg>`,check:(c,s)=>`<svg viewBox="0 0 56 64" aria-hidden="true" style="display:block;${s}"><rect x="3" y="8" width="50" height="54" rx="6" fill="${c}" stroke="#1b1130" stroke-width="3"></rect><rect x="18" y="2" width="20" height="11" rx="3" fill="#1b1130"></rect><rect x="9" y="17" width="38" height="39" rx="2" fill="#fffdf7"></rect><path d="M13 27l3 3 5-6M13 39l3 3 5-6" fill="none" stroke="#1b1130" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M27 27h15M27 39h15M27 50h10" stroke="#1b1130" stroke-width="2.5" stroke-linecap="round"></path><rect x="13" y="46" width="7" height="7" rx="1.5" fill="none" stroke="#1b1130" stroke-width="2"></rect></svg>`};
 const SPK=(p,c,s)=>`<svg viewBox="0 0 24 24" style="display:block;${s}"><path d="${p}" fill="${c}"></path></svg>`;
 document.getElementById('orn').innerHTML=makeItems().map(o=>{
-  let inner=o.isStar?SPK(STAR,o.color,o.anim):o.isSpark?SPK(SPARK,o.color,o.anim):o.isDot?`<div style="${o.dotStyle}"></div>`:o.isCamera?CAMSVG(o.color,o.anim):FILMSVG(o.color,o.anim);
+  let inner=o.isStar?SPK(STAR,o.color,o.anim):o.isSpark?SPK(SPARK,o.color,o.anim):o.isDot?`<div style="${o.dotStyle}"></div>`:T[o.type](o.color,o.anim);
   return `<div style="position:absolute;${o.pos}">${inner}</div>`;
 }).join('');
 </script>
