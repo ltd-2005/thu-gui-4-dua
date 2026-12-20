@@ -24,6 +24,10 @@ html{scrollbar-width:none}
 #st{position:absolute;left:4px;right:4px;top:0;height:60px;border-radius:6px;background:#ffd45e;border:2.5px solid #1b1130;box-sizing:border-box;cursor:grab;will-change:transform}
 #st:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:40%;margin:-20% 0 0 -1.5px;border-radius:2px;background:#fff;opacity:.85}
 #sb:active #st{cursor:grabbing;background:#ff9ccf}
+#mb{position:fixed;right:34px;bottom:18px;z-index:61;width:46px;height:46px;border-radius:50%;border:3px solid #1b1130;background:#ffd45e;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 12px rgba(20,8,60,.5)}
+#mb.off{background:#fffdf7}
+#mb .w{display:block}#mb.off .w{display:none}#mb .x{display:none}#mb.off .x{display:block}
+#mb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -75,11 +79,12 @@ html{scrollbar-width:none}
 <div style="position:relative;width:clamp(260px,62vw,520px);rotate:-2.5deg;background:#fffdf7;padding:6px;border-radius:3px;box-shadow:0 14px 34px rgba(20,8,60,.5);">
 <div style="position:absolute;top:-12px;left:50%;margin-left:-40px;width:80px;height:22px;background:rgba(255,212,94,.85);box-shadow:0 1px 3px rgba(0,0,0,.15);rotate:3deg;"></div>
 <img src="photo.jpg" alt="Ảnh chụp photobooth" style="display:block;width:100%;height:auto;aspect-ratio:1100 / 1651;border-radius:1px;background:#efe6d8;">
-<img src="bunny.png" alt="" style="position:absolute;right:-6%;bottom:-3%;width:clamp(78px,22%,120px);height:auto;rotate:9deg;filter:drop-shadow(0 5px 6px rgba(20,8,60,.4));animation:fl 4.5s ease-in-out infinite;">
+<img src="bunny.png" alt="" style="position:absolute;right:-8%;bottom:-5%;width:clamp(156px,44%,240px);height:auto;rotate:9deg;filter:drop-shadow(0 5px 6px rgba(20,8,60,.4));animation:fl 4.5s ease-in-out infinite;">
 </div>
 </footer>
 </div>
 <div id="sb" aria-hidden="true"><div id="st"></div></div>
+<button id="mb" type="button" aria-label="Tắt nhạc" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z" fill="#1b1130"></path><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path><path class="x" d="M16 9l5 6M21 9l-5 6"></path></svg></button>
 <script>
 const STAR="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-12-12C7.1 10.6 11.3 6.4 12 0z",SPARK="M12 1C12.6 8 16 11.4 23 12 16 12.6 12.6 16 12 23 11.4 16 8 12.6 1 12 8 11.4 11.4 8 12 1z";
 function makeItems(){
@@ -134,6 +139,24 @@ document.getElementById('orn').innerHTML=makeItems().map(o=>{
   const end=()=>{drag=null;};th.addEventListener('pointerup',end);th.addEventListener('pointercancel',end);
   bar.addEventListener('pointerdown',e=>{if(e.target!==bar)return;const d=dims(),r=bar.getBoundingClientRect();scrollTo({top:(e.clientY-r.top-d.h/2)/(d.tr-d.h)*d.max});});
   upd();
+})();
+
+(function(){
+  const btn=document.getElementById('mb'),a=new Audio('music.mp3');a.loop=true;a.preload='auto';
+  let want=true;
+  const ui=on=>{btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',on?'true':'false');btn.setAttribute('aria-label',on?'Tắt nhạc':'Bật nhạc');};
+  const evs=['pointerdown','touchend','keydown'];
+  const arm=()=>evs.forEach(e=>document.addEventListener(e,onGesture,true));
+  const disarm=()=>evs.forEach(e=>document.removeEventListener(e,onGesture,true));
+  function start(){return a.play().then(()=>{ui(true);disarm();}).catch(()=>{ui(false);});}
+  function onGesture(e){if(!want||btn.contains(e.target))return;start();}
+  btn.addEventListener('click',()=>{
+    if(a.paused){want=true;start();}
+    else{want=false;a.pause();ui(false);disarm();}
+  });
+  ui(false);arm();
+  const go=()=>{if(want)start();};
+  if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
 </script>
 </body>
