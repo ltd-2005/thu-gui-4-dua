@@ -24,16 +24,10 @@ body{-webkit-font-smoothing:antialiased}
 <div class="film" style="position:absolute;left:-10%;width:120%;bottom:96px;rotate:2.5deg;opacity:.95;"></div>
 <div class="film" style="position:absolute;left:0;right:0;bottom:0;"></div>
 <div id="orn" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;"></div>
-<header style="position:relative;z-index:2;display:flex;justify-content:center;padding:112px 18px 58px;">
-<div style="animation:sw 7s ease-in-out infinite;"><div style="position:relative;background:#fffdf7;border-radius:8px;padding:10px;box-shadow:0 14px 30px rgba(20,8,60,.45);rotate:-2deg;">
-<div style="position:absolute;top:-12px;left:22px;width:72px;height:22px;background:rgba(255,212,94,.85);box-shadow:0 1px 3px rgba(0,0,0,.15);rotate:-5deg;"></div>
-<div style="position:absolute;bottom:-11px;right:20px;width:56px;height:20px;background:rgba(255,156,207,.85);box-shadow:0 1px 3px rgba(0,0,0,.15);rotate:6deg;"></div>
-<div style="border:2px dashed #7a3cf0;border-radius:5px;padding:14px 28px 12px;"><h1 style="margin:0;font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(32px,9vw,58px);line-height:1.2;color:#14101c;text-align:center;">Gửi bốn đứa em</h1></div>
-</div></div>
-</header>
-<main style="position:relative;z-index:2;margin:0 auto;width:min(680px,calc(100% - 36px));box-sizing:border-box;background:#fffdf7;border-radius:10px;padding:40px 28px 44px;box-shadow:0 18px 44px rgba(20,8,60,.5);">
+<header style="position:relative;z-index:2;padding:150px 0 40px;"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;">Gửi bốn đứa em</h1></header>
+<main style="position:relative;z-index:2;margin:0 auto;width:min(860px,calc(100% - 20px));box-sizing:border-box;background:#fffdf7;border-radius:10px;padding:44px 26px 48px;box-shadow:0 18px 44px rgba(20,8,60,.5);">
 <div style="position:absolute;top:-12px;left:50%;margin-left:-46px;width:92px;height:22px;background:rgba(126,232,199,.85);box-shadow:0 1px 3px rgba(0,0,0,.15);"></div>
-<div style="font-size:clamp(14px,3.3vw,17px);line-height:2.15em;color:#14101c;font-weight:360;background:linear-gradient(transparent calc(100% - 1px),#ddd0f3 calc(100% - 1px)) 0 -.1em / 100% 2.15em repeat-y;display:flex;flex-direction:column;gap:2.15em;">
+<div style="font-size:clamp(16px,4.3vw,22px);line-height:2.15em;color:#14101c;font-weight:360;background:linear-gradient(transparent calc(100% - 1px),#ddd0f3 calc(100% - 1px)) 0 -.1em / 100% 2.15em repeat-y;display:flex;flex-direction:column;gap:2.15em;">
 <p style="margin:0;">Chào các em,</p>
 <p style="margin:0;">Anh đã dự định sẽ viết gì đó cho mấy đứa từ rất lâu rồi. Những lần trước anh đã viết cho G20, cho G21, cho cả ban, bao gồm các em, nhưng lần này anh sẽ viết riêng cho bốn đứa em của anh thôi nhé. Có nhiều điều anh muốn nói với các em, nhưng chưa bao giờ anh thật sự nói, nên chắc là thư này sẽ hơi dài một chút, và các phần cũng không được mạch lạc với nhau lắm. Mấy đứa chịu khó đọc nhé.</p>
 <div aria-hidden="true" style="height:2.15em;display:flex;align-items:center;justify-content:center;"><div style="display:flex;align-items:center;gap:8px;background:#fffdf7;padding:0 10px;"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-12-12C7.1 10.6 11.3 6.4 12 0z" fill="#ff9ccf"></path></svg><span style="display:flex;gap:3px;background:#1b1130;padding:4px;border-radius:3px;"><i style="width:12px;height:12px;background:#ffd45e;border-radius:1px;"></i><i style="width:12px;height:12px;background:#ff9ccf;border-radius:1px;"></i><i style="width:12px;height:12px;background:#7ee8c7;border-radius:1px;"></i><i style="width:12px;height:12px;background:#c9b6ff;border-radius:1px;"></i><i style="width:12px;height:12px;background:#ffd45e;border-radius:1px;"></i></span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-12-12C7.1 10.6 11.3 6.4 12 0z" fill="#7ee8c7"></path></svg></div></div>
@@ -89,7 +83,7 @@ function makeItems(){
     const color=cols[Math.floor(r()*cols.length)];
     const top=(edge?12+(k+.5)/E*80+(r()-.5)*2:(k+.5)/N*100+(r()-.5)*1.4).toFixed(2);
     let left;
-    if(edge){left=k%2===0?'calc(50% - min(340px, 50% - 18px) - '+Math.round(size*.55)+'px)':'calc(50% + min(340px, 50% - 18px) - '+Math.round(size*.45)+'px)';}
+    if(edge){left=k%2===0?'calc(50% - min(430px, 50% - 10px) - '+Math.round(size*.55)+'px)':'calc(50% + min(430px, 50% - 10px) - '+Math.round(size*.45)+'px)';}
     else{const x=r()<.75?(i%2?1+r()*22:77+r()*22):r()*96;left=x.toFixed(1)+'%';}
     const h=type==='camera'?Math.round(size*52/64):type==='film'?Math.round(size*46/72):size;
     const big=type==='camera'||type==='film';
