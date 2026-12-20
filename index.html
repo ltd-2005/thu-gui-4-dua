@@ -18,6 +18,12 @@ body{-webkit-font-smoothing:antialiased}
 @keyframes fs{to{background-position:-140px 6px,-140px 50px,-140px 18px}}
 .film{height:64px;background-color:#1b1130;background-image:repeating-linear-gradient(90deg,#efe4ff 0 12px,transparent 12px 35px),repeating-linear-gradient(90deg,#efe4ff 0 12px,transparent 12px 35px),repeating-linear-gradient(90deg,transparent 0 8px,#ff9ccf 8px 62px,transparent 62px 78px,#7ee8c7 78px 132px,transparent 132px 140px);background-size:calc(100% + 280px) 8px,calc(100% + 280px) 8px,calc(100% + 280px) 28px;background-position:0 6px,0 50px,0 18px;background-repeat:no-repeat;animation:fs 14s linear infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+html{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+#sb{position:fixed;right:5px;top:10px;bottom:10px;width:18px;z-index:60;border-radius:9px;background:#1b1130;box-shadow:0 2px 8px rgba(20,8,60,.45);touch-action:none;cursor:pointer;background-image:repeating-linear-gradient(180deg,#efe4ff 0 5px,transparent 5px 14px),repeating-linear-gradient(180deg,#efe4ff 0 5px,transparent 5px 14px);background-size:3px 100%,3px 100%;background-position:2px 0,right 2px top 0;background-repeat:no-repeat}
+#st{position:absolute;left:4px;right:4px;top:0;height:60px;border-radius:6px;background:#ffd45e;border:2.5px solid #1b1130;box-sizing:border-box;cursor:grab;will-change:transform}
+#st:after{content:"";position:absolute;left:50%;top:50%;width:3px;height:40%;margin:-20% 0 0 -1.5px;border-radius:2px;background:#fff;opacity:.85}
+#sb:active #st{cursor:grabbing;background:#ff9ccf}
 </style>
 </head>
 <body>
@@ -73,6 +79,7 @@ body{-webkit-font-smoothing:antialiased}
 </div>
 </footer>
 </div>
+<div id="sb" aria-hidden="true"><div id="st"></div></div>
 <script>
 const STAR="M12 0c.7 6.4 4.9 10.6 12 12-7.1 1.4-11.3 5.6-12 12-.7-6.4-4.9-10.6-12-12C7.1 10.6 11.3 6.4 12 0z",SPARK="M12 1C12.6 8 16 11.4 23 12 16 12.6 12.6 16 12 23 11.4 16 8 12.6 1 12 8 11.4 11.4 8 12 1z";
 function makeItems(){
@@ -114,6 +121,20 @@ document.getElementById('orn').innerHTML=makeItems().map(o=>{
   let inner=o.isStar?SPK(STAR,o.color,o.anim):o.isSpark?SPK(SPARK,o.color,o.anim):o.isDot?`<div style="${o.dotStyle}"></div>`:T[o.type](o.color,o.anim);
   return `<div style="position:absolute;${o.pos}">${inner}</div>`;
 }).join('');
+
+(function(){
+  const bar=document.getElementById('sb'),th=document.getElementById('st'),de=document.documentElement;
+  const dims=()=>{const total=de.scrollHeight,view=innerHeight,tr=bar.clientHeight,h=Math.max(56,tr*view/total);return{total,view,tr,h,max:Math.max(1,total-view)};};
+  function upd(){const d=dims();th.style.height=d.h+'px';th.style.transform='translateY('+(scrollY/d.max*(d.tr-d.h))+'px)';}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);
+  if(window.ResizeObserver)new ResizeObserver(upd).observe(document.body);
+  let drag=null;
+  th.addEventListener('pointerdown',e=>{drag={y:e.clientY,s:scrollY};th.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation();});
+  th.addEventListener('pointermove',e=>{if(!drag)return;const d=dims();scrollTo(0,drag.s+(e.clientY-drag.y)/(d.tr-d.h)*d.max);});
+  const end=()=>{drag=null;};th.addEventListener('pointerup',end);th.addEventListener('pointercancel',end);
+  bar.addEventListener('pointerdown',e=>{if(e.target!==bar)return;const d=dims(),r=bar.getBoundingClientRect();scrollTo({top:(e.clientY-r.top-d.h/2)/(d.tr-d.h)*d.max});});
+  upd();
+})();
 </script>
 </body>
 </html>
